@@ -1,4 +1,5 @@
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { router } from 'expo-router';
 
 
 
@@ -13,11 +14,11 @@ export default function HomeScreen() {
       
       <Text style={{fontSize: 18, fontWeight: 'bold', textAlign: 'center'}}>Agende As Visitas:</Text>
 
-      <TouchableOpacity onPress={() => navigation.navigate("/adicionaVisitas")}>
+      <TouchableOpacity onPress={() => router.push("/adicionaVisitas")}>
         <Text style={{backgroundColor: 'rgb(2, 145, 255)', fontSize:16, color: 'white', marginTop: 20, padding: 10, textAlign: 'center', borderRadius: 6}}>Adicionar Visitas</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => navigation.navigate('/')}>
+      <TouchableOpacity onPress={() => router.push('/')}>
         <Text style={{backgroundColor: 'rgb(246, 33, 0)', fontSize:16, color: 'white', marginTop: 20, padding: 10, textAlign: 'center', borderRadius: 6}}>Sair</Text>
       </TouchableOpacity>
    

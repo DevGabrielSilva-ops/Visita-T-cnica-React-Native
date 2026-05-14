@@ -1,50 +1,84 @@
-# Welcome to your Expo app 👋
+Sistema de Registro de Visitas Técnicas
+Este projeto é uma aplicação Full Stack desenvolvida para o gerenciamento e registro de visitas técnicas. O sistema permite o cadastro de usuários, autenticação e o registro de visitas com geolocalização (mapas) e captura de fotos.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Tecnologias Utilizadas
+Frontend (Mobile)
+React Native com Expo (Router)
 
-## Get started
+1.Expo Camera: Para captura de fotos das visitas.
 
-1. Install dependencies
+2.React Native Maps: Para seleção da localização no mapa.
 
-   ```bash
-   npm install
-   ```
+3.AsyncStorage: Armazenamento local do ID do usuário.
 
-2. Start the app
+Backend (API)
+Node.js com Express
 
-   ```bash
-   npx expo start
-   ```
+1.MySQL: Banco de dados relacional.
 
-In the output, you'll find options to open the app in a
+2.Multer: Upload e gerenciamento de arquivos de imagem.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+3.CORS: Permissão de acesso entre plataformas.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+🛠️ Configuração do Ambiente
 
-## Get a fresh project
+   Banco de Dados (MySQL)
+   Execute o script abaixo no seu MySQL para criar a estrutura necessária:
 
-When you're ready, run:
+SQL
+CREATE DATABASE VisitasTecnicas;
+USE VisitasTecnicas;
 
-```bash
-npm run reset-project
-```
+CREATE TABLE usuarios (
+id INT AUTO_INCREMENT PRIMARY KEY,
+email VARCHAR(255) UNIQUE NOT NULL,
+senha VARCHAR(255) NOT NULL,
+criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+CREATE TABLE visitas (
+id INT AUTO_INCREMENT PRIMARY KEY,
+usuario_id INT NOT NULL,
+nome_local VARCHAR(255) NOT NULL,
+observacao TEXT,
+latitude DECIMAL(10, 8) NOT NULL,
+longitude DECIMAL(11, 8) NOT NULL,
+foto_url VARCHAR(500),
+data_hora DATETIME NOT NULL,
+FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+); 2. Backend (Node.js)
+Acesse a pasta do servidor.
 
-## Learn more
+Crie um arquivo .env na raiz com as suas credenciais:
 
-To learn more about developing your project with Expo, look at the following resources:
+Code snippet
+DB_HOST=127.0.0.1
+DB_USER=root
+DB_PASSWORD=sua_senha_aqui
+DB_NAME=VisitasTecnicas
+PORT=3000
+Instale as dependências e inicie o servidor:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Bash
+npm install
+node index.js 3. Frontend (React Native / Expo)
+Acesse a pasta do app.
 
-## Join the community
+No arquivo de conexão (Cadastro/Visitas), certifique-se de que a URL aponte para o IP da sua máquina na rede:
+const API_URL = 'http://192.168.10.127:3000';
 
-Join our community of developers creating universal apps.
+Instale as dependências e inicie:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Bash
+npm install
+npx expo start
+📸 Funcionalidades
+Cadastro e Login: Sistema de autenticação de funcionários.
+
+Mapa Interativo: Permite marcar o local exato da visita técnica.
+
+Captura de Foto: Uso da câmera do dispositivo para registrar a visita.
+
+Upload de Imagens: Armazenamento das fotos no servidor backend.
+
+Histórico: Visualização das visitas enviadas ao banco de dados.
